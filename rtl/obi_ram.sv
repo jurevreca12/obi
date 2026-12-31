@@ -1,5 +1,6 @@
 module obi_ram #(
   parameter  string INIT_FILE="",
+  parameter  string PLUSARG="MEM_INIT_FILE",
   parameter  int    INIT_FILE_BIN=0,
   parameter  int    DATA_WIDTH=32,
   parameter  int    ADDR_WIDTH=32,
@@ -76,6 +77,7 @@ module obi_ram #(
   bytewrite_sram #(
     .WORD_SIZE      (DATA_WIDTH),
     .MEM_INIT_FILE  (INIT_FILE),
+    .PLUSARG        (PLUSARG),
     .INIT_FILE_BIN  (INIT_FILE_BIN),
     .MEM_SIZE_WORDS (MEM_SIZE_WORDS)
   ) mem (
